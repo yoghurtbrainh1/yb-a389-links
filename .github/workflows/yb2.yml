@@ -1,0 +1,14 @@
+name: yb2
+on: {push: {branches: [main], paths: ['.github/workflows/yb2.yml']}}
+permissions: {contents: write}
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git rm -q "$(printf 'n1\tx\ny.txt')" 'q"uote.txt'
+          printf '{"name":"yb-a389-links","private":true,"scripts":{"dev":"node s.js"}}\n' > package.json
+          git config user.name yb-a389; git config user.email yb-a389@example.com
+          git add package.json; git commit -qm 'no odd names'; git push -q
